@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Learning Agent — Batch-13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+            <path d="M6 10.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>
+            <path d="M22 10v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">AUTONOMOUS</span>
+          <span class="brand-sub">LEARNING AGENT</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="workflow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10M6.4 10.6l4.2-4.2M13.4 6.4l4.2 4.2M6.4 13.4l4.2 4.2M13.4 17.6l4.2-4.2"/></svg>
+          <span>Research Workflow</span>
+        </button>
+        <button class="nav-item" data-view="material">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Learning Material</span>
+        </button>
+        <button class="nav-item" data-view="checkpoints">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Checkpoints</span>
+          <span class="nav-badge" id="navCheckpointBadge" hidden>0/0</span>
+        </button>
+        <button class="nav-item" data-view="feynman">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Feynman Pedagogy</span>
+        </button>
+        <button class="nav-item" data-view="assessment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h6"/></svg>
+          <span>Final Assessment</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Learning Report</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved Repo Reports</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>API Setup & Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="sidebarStatusPill">
+          <span class="dot"></span>
+          <span id="sidebarStatusText">Checking API...</span>
+        </div>
+        <a href="/docs" target="_blank" class="docs-link">OpenAPI Docs (/docs) ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Batch-13: Autonomous Learning Agent with Checkpoint Verification & Feynman Pedagogy</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="active-topic-chip" id="activeTopicChip" hidden>
+            <span class="chip-label">Topic:</span>
+            <strong id="activeTopicName"></strong>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="quickSettingsBtn">Configure API</button>
+        </div>
+      </header>
+
+      <!-- Global Progress Strip -->
+      <div class="progress-strip" id="progressStrip">
+        <div class="progress-steps">
+          <div class="p-step" data-step="research"><span>1</span> Research</div>
+          <div class="p-step" data-step="material"><span>2</span> Learn</div>
+          <div class="p-step" data-step="checkpoints"><span>3</span> Checkpoints</div>
+          <div class="p-step" data-step="feynman"><span>4</span> Feynman</div>
+          <div class="p-step" data-step="assessment"><span>5</span> Quiz</div>
+          <div class="p-step" data-step="report"><span>6</span> Report</div>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- API Warning Banner -->
+      <div class="alert-banner warning" id="apiWarningBanner" hidden>
+        <div>
+          <strong>API Key Required for Live AI Generation:</strong>
+          No LLM API key is configured yet. Add your free <code>GROQ_API_KEY</code> (original repository default) in
+          <strong>API Setup & Settings</strong> to run live autonomous research, checkpoints, Feynman evaluation, and quizzes.
+          Meanwhile, you can explore the real saved research reports in <strong>Saved Repo Reports</strong>.
+        </div>
+        <button class="btn btn-primary btn-sm" id="bannerOpenSettings">Add API Key</button>
+      </div>
+
+      <!-- Toast Container -->
+      <div class="toast-container" id="toastContainer"></div>
+
+      <!-- Views -->
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-card">
+            <div class="hero-badge">LangGraph + LangChain + Checkpoint Verification + Feynman Pedagogy</div>
+            <h2>What would you like to master today?</h2>
+            <p class="hero-desc">
+              Enter any learning topic below. The autonomous agent scopes your request, performs research,
+              builds structured study material, tests you with adaptive checkpoints (remediating with the Feynman
+              Technique when needed), evaluates your own explanation, conducts a final assessment, and generates a
+              personalized learning report.
+            </p>
+
+            <form id="startLearningForm" class="topic-form">
+              <div class="topic-input-wrap">
+                <input
+                  type="text"
+                  id="topicInput"
+                  placeholder="e.g. Generative Artificial Intelligence, LangGraph, Neural Networks..."
+                  required
+                  minlength="2"
+                  autocomplete="off"
+                />
+                <select id="depthSelect" aria-label="Learning depth">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Comprehensive" selected>Comprehensive</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-lg" id="startLearningBtn">
+                  Start Learning
+                </button>
+              </div>
+            </form>
+
+            <div class="example-topics">
+              <span class="examples-label">Try a topic:</span>
+              <button type="button" class="topic-chip" data-topic="Generative Artificial Intelligence">Generative Artificial Intelligence</button>
+              <button type="button" class="topic-chip" data-topic="Machine Learning">Machine Learning</button>
+              <button type="button" class="topic-chip" data-topic="Deep Learning">Deep Learning</button>
+              <button type="button" class="topic-chip" data-topic="LangChain">LangChain</button>
+              <button type="button" class="topic-chip" data-topic="LangGraph">LangGraph</button>
+              <button type="button" class="topic-chip" data-topic="Python Programming">Python Programming</button>
+              <button type="button" class="topic-chip" data-topic="Neural Networks">Neural Networks</button>
+              <button type="button" class="topic-chip" data-topic="Natural Language Processing">Natural Language Processing</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active AI Engine</div>
+              <div class="kpi-value" id="dashProviderVal">—</div>
+              <div class="kpi-sub" id="dashModelVal">Checking configuration...</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Search Integration</div>
+              <div class="kpi-value" id="dashTavilyVal">—</div>
+              <div class="kpi-sub" id="dashResearchModeVal">Tavily Web Search</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Saved Repo Reports</div>
+              <div class="kpi-value" id="dashReportsCount">0</div>
+              <div class="kpi-sub">From <code>src/.../files/</code></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Learning Sessions</div>
+              <div class="kpi-value" id="dashSessionsCount">0</div>
+              <div class="kpi-sub">Stored locally</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Core Learning Modules</h3>
+                <span class="pill blue">End-to-End</span>
+              </div>
+              <ul class="feature-list">
+                <li><strong>Autonomous Research</strong> — Scopes topic using original <code>ResearchQuestion</code> schema and gathers findings via Tavily Search (or LLM synthesis).</li>
+                <li><strong>Structured Teaching</strong> — Intro, simple definition, detailed explanation, concepts, examples, applications, pros/cons, and summary.</li>
+                <li><strong>Checkpoint Verification</strong> — Original LangGraph <code>learning_agent</code> loop with <code>interrupt()</code>, pass threshold 70/100, and retry.</li>
+                <li><strong>Feynman Pedagogy</strong> — Automatic simplified remediation when a checkpoint fails, plus interactive teach-back evaluation.</li>
+                <li><strong>Final Assessment & Report</strong> — 5 MCQs, 2 short-answer, 1 practical challenge, and exportable Markdown/PDF report.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Learning Sessions</h3>
+                <button class="btn btn-ghost btn-sm" id="refreshSessionsBtn">Refresh</button>
+              </div>
+              <div id="recentSessionsList" class="session-list">
+                <p class="muted">No learning sessions yet. Enter a topic above to start!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. RESEARCH WORKFLOW -->
+        <section class="view" id="view-workflow">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Autonomous Agent Workflow Pipeline</h3>
+                <p class="card-sub">Visualizes original LangGraph repository nodes alongside newly added extensions.</p>
+              </div>
+              <div class="legend">
+                <span class="pill blue">Original Repo</span>
+                <span class="pill slate">New Extension</span>
+              </div>
+            </div>
+            <div class="pipeline-diagram" id="pipelineDiagram">
+              <div class="pipe-node" data-pipe="scope">
+                <div class="pipe-tag">Original</div>
+                <strong>Scope & Brief</strong>
+                <small>clarify + brief</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="understand">
+                <div class="pipe-tag ext">Extension</div>
+                <strong>Topic Analysis</strong>
+                <small>objectives & map</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="research">
+                <div class="pipe-tag">Original</div>
+                <strong>Autonomous Research</strong>
+                <small>Tavily / synthesis</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="material">
+                <div class="pipe-tag ext">Extension</div>
+                <strong>Study Guide</strong>
+                <small>structured notes</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="checkpoints">
+                <div class="pipe-tag">Original</div>
+                <strong>Checkpoints</strong>
+                <small>quiz + Feynman loop</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="feynman">
+                <div class="pipe-tag ext">Extension</div>
+                <strong>Feynman Teach</strong>
+                <small>explain simply</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="assessment">
+                <div class="pipe-tag ext">Extension</div>
+                <strong>Final Quiz</strong>
+                <small>MCQ + practical</small>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-pipe="report">
+                <div class="pipe-tag ext">Extension</div>
+                <strong>Final Report</strong>
+                <small>mastery & next</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Topic Understanding & Research Brief</h3>
+              </div>
+              <div id="workflowBriefContent">
+                <p class="muted">Start a learning session to inspect the AI-generated research brief, learning objectives, and key concepts.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Execution Trace Log</h3>
+                <span class="pill blue" id="traceCountBadge">0 steps</span>
+              </div>
+              <div id="workflowTraceLog" class="trace-list">
+                <p class="muted">No execution events recorded yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Research Sources & Evidence</h3>
+              <span class="pill slate" id="researchModeBadge">Awaiting session</span>
+            </div>
+            <div id="researchSourcesList">
+              <p class="muted">Sources collected by Tavily Search (or the saved markdown report reference) will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. LEARNING MATERIAL -->
+        <section class="view" id="view-material">
+          <div class="card">
+            <div class="material-header">
+              <div>
+                <h2 id="materialTitle">Learning Material</h2>
+                <p class="muted" id="materialMeta">Start a learning session from Dashboard to generate comprehensive AI study material.</p>
+              </div>
+              <div class="tab-bar" id="materialTabs">
+                <button class="tab-btn active" data-mtab="overview">Overview</button>
+                <button class="tab-btn" data-mtab="concepts">Key Concepts</button>
+                <button class="tab-btn" data-mtab="examples">Examples & Uses</button>
+                <button class="tab-btn" data-mtab="proscons">Pros & Limits</button>
+                <button class="tab-btn" data-mtab="fullreport">Full Research Report</button>
+              </div>
+            </div>
+            <div id="materialBody" class="material-body">
+              <div class="empty-state">
+                <h3>No Active Topic</h3>
+                <p>Go to <strong>Dashboard</strong> and enter a topic (such as <em>Generative Artificial Intelligence</em>) to begin learning.</p>
+                <button class="btn btn-primary" data-goto="dashboard">Go to Dashboard</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CHECKPOINT VERIFICATION -->
+        <section class="view" id="view-checkpoints">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Checkpoint Verification <span class="pill blue">Original LangGraph Flow</span></h3>
+                <p class="card-sub">Pass score: <strong>70/100</strong>. Scoring below 70 triggers automatic <strong>Feynman Simplified Teaching</strong> remediation for retry.</p>
+              </div>
+              <div id="checkpointProgressPill" class="pill slate">No session</div>
+            </div>
+            <div id="checkpointStepper" class="cp-stepper"></div>
+            <div id="checkpointContent">
+              <div class="empty-state">
+                <h3>Checkpoints Ready After Starting a Topic</h3>
+                <p>Each topic is automatically broken into 4–5 progressive checkpoints with 3 verification questions each.</p>
+                <button class="btn btn-primary" data-goto="dashboard">Start a Topic</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FEYNMAN PEDAGOGY -->
+        <section class="view" id="view-feynman">
+          <div class="two-col wide-left">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Feynman Pedagogy — Teach It Back</h3>
+                  <p class="card-sub">Explain a concept in simple English as if teaching a 12-year-old. AI checks clarity, jargon, and accuracy.</p>
+                </div>
+                <span class="pill slate">New Extension</span>
+              </div>
+
+              <div id="feynmanWorkspace">
+                <div class="empty-state">
+                  <h3>Start a Topic to Unlock Feynman Teach-Back</h3>
+                  <p>After starting a topic, you can select any concept and practice explaining it in plain English.</p>
+                  <button class="btn btn-primary" data-goto="dashboard">Go to Dashboard</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Attempt History & Comparison</h3>
+              </div>
+              <div id="feynmanHistory">
+                <p class="muted">Your Feynman explanation attempts and score improvements will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. FINAL ASSESSMENT -->
+        <section class="view" id="view-assessment">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Final Assessment</h3>
+                <p class="card-sub">5 Multiple-Choice Questions · 2 Short-Answer Questions · 1 Practical Application Challenge</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary" id="generateAssessmentBtn">Generate Assessment</button>
+                <button class="btn btn-ghost" id="regenerateAssessmentBtn" hidden>Regenerate</button>
+              </div>
+            </div>
+            <div id="assessmentBody">
+              <div class="empty-state">
+                <h3>Assessment Not Generated Yet</h3>
+                <p>Start a learning topic first, then click <strong>Generate Assessment</strong> to create a tailored quiz with MCQs, short answers, and a practical scenario.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. LEARNING REPORT -->
+        <section class="view" id="view-report">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Final Learning Performance Report</h3>
+                <p class="card-sub">Aggregates your real checkpoint scores, Feynman evaluations, quiz results, weak areas, and recommended next topics.</p>
+              </div>
+              <div class="btn-group no-print">
+                <button class="btn btn-primary" id="generateReportBtn">Generate Report</button>
+                <button class="btn btn-secondary" id="downloadReportBtn" hidden>Download Markdown</button>
+                <button class="btn btn-ghost" id="printReportBtn" hidden>Print / Save PDF</button>
+              </div>
+            </div>
+            <div id="reportBody">
+              <div class="empty-state">
+                <h3>No Learning Report Generated Yet</h3>
+                <p>Complete checkpoints, Feynman teach-back, or the final quiz — then click <strong>Generate Report</strong> for a personalized performance analysis.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SAVED REPO REPORTS -->
+        <section class="view" id="view-library">
+          <div class="two-col wide-right">
+            <div class="card">
+              <div class="card-header">
+                <h3>Saved Repository Reports</h3>
+                <span class="pill blue">Real Original Outputs</span>
+              </div>
+              <p class="card-sub" style="margin-bottom: 12px;">
+                Actual markdown reports stored in <code>src/deep_research_from_scratch/files/</code>.
+                Preview any report below, or launch an adaptive checkpoint course directly from it (requires only <code>GROQ_API_KEY</code>).
+              </p>
+              <div id="savedReportsList" class="report-list">
+                <p class="muted">Loading saved reports...</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 id="previewReportTitle">Select a Report to Preview</h3>
+                <button class="btn btn-primary btn-sm" id="learnFromReportBtn" hidden>Learn This Report</button>
+              </div>
+              <div id="previewReportContent" class="markdown-body">
+                <p class="muted">Click any report on the left to read its full contents.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. API SETUP & SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>API Key & Model Configuration</h3>
+                <span class="pill slate">Stored Locally in .env</span>
+              </div>
+              <p class="card-sub" style="margin-bottom: 14px;">
+                Keys are saved only to your local <code>.env</code> file (git-ignored) and never displayed in full again.
+              </p>
+
+              <form id="settingsForm" class="settings-form">
+                <div class="form-group">
+                  <label for="providerSelect">LLM Provider</label>
+                  <select id="providerSelect">
+                    <option value="groq">Groq (Original Repository Default — Free Tier)</option>
+                    <option value="google_genai">Google Gemini (Optional Alternative)</option>
+                    <option value="openai">OpenAI (Optional Alternative)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="modelSelect">Model Name</label>
+                  <select id="modelSelect"></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="groqKeyInput">
+                    GROQ_API_KEY
+                    <span class="key-status" id="status_GROQ_API_KEY"></span>
+                  </label>
+                  <input type="password" id="groqKeyInput" placeholder="Paste gsk_... (leave blank to keep existing)" autocomplete="off" />
+                  <small>Get a free Groq key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="tavilyKeyInput">
+                    TAVILY_API_KEY <span class="opt-tag">Optional — enables live web research</span>
+                    <span class="key-status" id="status_TAVILY_API_KEY"></span>
+                  </label>
+                  <input type="password" id="tavilyKeyInput" placeholder="Paste tvly-... (leave blank to keep existing)" autocomplete="off" />
+                  <small>Get a free Tavily key at <a href="https://app.tavily.com/" target="_blank">app.tavily.com</a></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="googleKeyInput">
+                    GOOGLE_API_KEY <span class="opt-tag">Optional (Gemini alternative)</span>
+                    <span class="key-status" id="status_GOOGLE_API_KEY"></span>
+                  </label>
+                  <input type="password" id="googleKeyInput" placeholder="Paste AIza... (optional)" autocomplete="off" />
+                  <small>Get a Gemini key at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="openaiKeyInput">
+                    OPENAI_API_KEY <span class="opt-tag">Optional (OpenAI alternative)</span>
+                    <span class="key-status" id="status_OPENAI_API_KEY"></span>
+                  </label>
+                  <input type="password" id="openaiKeyInput" placeholder="Paste sk-... (optional)" autocomplete="off" />
+                  <small>Get an OpenAI key at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a></small>
+                </div>
+
+                <div class="btn-group">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                  <button type="button" class="btn btn-secondary" id="testConnectionBtn">Test Live Connection</button>
+                </div>
+              </form>
+
+              <div id="connectionTestResult" class="test-result" hidden></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Original Repo vs. Added Extensions</h3>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Feature</th><th>Source</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Scoping & Research Brief Prompts</td><td><span class="pill blue">Original Repo</span></td></tr>
+                  <tr><td>Multi-Agent Research & Tavily Search</td><td><span class="pill blue">Original Repo</span></td></tr>
+                  <tr><td>Checkpoint Verification Graph (<code>interrupt</code>)</td><td><span class="pill blue">Original Repo</span></td></tr>
+                  <tr><td>Feynman Remediation on Failed Checkpoint</td><td><span class="pill blue">Original Repo</span></td></tr>
+                  <tr><td>Retry Logic & Saved Reports Library</td><td><span class="pill blue">Original Repo</span></td></tr>
+                  <tr><td>Fix: Latent unattempted <code>passed=False</code> bug</td><td><span class="pill slate">Bug Fix</span></td></tr>
+                  <tr><td>FastAPI Backend + Blue/White Web UI</td><td><span class="pill slate">New Extension</span></td></tr>
+                  <tr><td>Structured Topic Understanding & Study Guide</td><td><span class="pill slate">New Extension</span></td></tr>
+                  <tr><td>Interactive Feynman Teach-Back (multi-attempt)</td><td><span class="pill slate">New Extension</span></td></tr>
+                  <tr><td>Final Assessment (MCQ + Short + Practical)</td><td><span class="pill slate">New Extension</span></td></tr>
+                  <tr><td>Exportable Learning Performance Report</td><td><span class="pill slate">New Extension</span></td></tr>
+                </tbody>
+              </table>
+
+              <div class="info-box" style="margin-top: 16px;">
+                <h4>How to Obtain Free API Keys</h4>
+                <ol>
+                  <li><strong>Groq (Required by default):</strong> Sign in at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a> → Create API Key → Paste into <code>GROQ_API_KEY</code>.</li>
+                  <li><strong>Tavily (Recommended):</strong> Sign in at <a href="https://app.tavily.com/" target="_blank">app.tavily.com</a> → Copy your free API key → Paste into <code>TAVILY_API_KEY</code>.</li>
+                  <li>Click <strong>Save Settings</strong>, then <strong>Test Live Connection</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-screen Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">Running Autonomous Learning Agent...</h3>
+      <p id="loadingMessage">Scoping topic, conducting research, and building your learning journey.</p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
